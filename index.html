@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Glassmorphism Generator Pro - Multilayer Studio</title>
+  <meta name="description" content="An advanced client-side CSS Glassmorphism Generator. Stack multiple glass layers, customize backdrop elements, and copy CSS/Tailwind/Figma code.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Background Glows -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+            <line x1="9" y1="3" x2="9" y2="21"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <h1>Glassmorphism Pro</h1>
+          <span class="version-badge">v2.0.0</span>
+        </div>
+      </div>
+      <p class="subtitle">Design complex frosted glass interfaces by stacking overlapping cards over custom visual backdrops, with CSS/Tailwind exports.</p>
+      
+      <div class="header-actions">
+        <a href="https://github.com/bruh74392-collab/glassmorphism-generator-pro" target="_blank" class="github-btn" id="github-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12C2 16.42 4.87 20.17 8.84 21.5C9.34 21.58 9.5 21.27 9.5 21.02C9.5 20.77 9.49 19.92 9.49 19.06C7 19.5 6.35 18.5 6.15 17.94C6.04 17.66 5.56 16.78 5.14 16.54C4.8 16.36 4.3 15.9 5.13 15.89C5.91 15.88 6.47 16.61 6.65 16.9C7.54 18.4 8.97 17.97 9.54 17.71C9.63 17.07 9.89 16.64 10.17 16.39C7.97 16.14 5.67 15.29 5.67 11.5C5.67 10.42 6.06 9.53 6.69 8.84C6.59 8.59 6.25 7.57 6.79 6.21C6.79 6.21 7.62 5.95 9.5 7.22C10.29 7 11.12 6.89 11.95 6.89C12.78 6.89 13.61 7 14.4 7.22C16.28 5.94 17.11 6.21 17.11 6.21C17.65 7.57 17.31 8.59 17.21 8.84C17.84 9.53 18.23 10.41 18.23 11.5C18.23 15.3 15.92 16.14 13.72 16.39C14.08 16.7 14.39 17.31 14.39 18.25C14.39 19.6 14.38 20.68 14.38 21.02C14.38 21.27 14.54 21.59 15.05 21.5C19.01 20.17 22 16.42 22 12C22 6.477 17.52 2 12 2Z"/>
+          </svg>
+          Star on GitHub
+        </a>
+      </div>
+    </header>
+
+    <!-- Workspace Split -->
+    <main class="app-workspace">
+      <!-- Left Panel: Card parameters and Stack manager -->
+      <section class="workspace-panel panel-left">
+        <!-- Multilayer Stacker -->
+        <div class="config-section">
+          <div class="section-title-row">
+            <h2>1. Glass Layers Stacker</h2>
+            <button class="btn btn-secondary btn-sm" id="btn-add-layer">+ Layer</button>
+          </div>
+          <div class="layers-tabs-row" id="layers-tabs-container">
+            <!-- Dynamically populated layer tabs -->
+          </div>
+        </div>
+
+        <!-- Glass Customizer Fields -->
+        <div class="config-section" id="layer-controls-panel">
+          <h2>2. Selected Layer Styles</h2>
+
+          <div class="control-row">
+            <div class="label-row">
+              <label for="card-blur">Backdrop Blur</label>
+              <span class="val" id="val-blur">12px</span>
+            </div>
+            <input type="range" id="card-blur" min="0" max="40" value="12">
+          </div>
+
+          <div class="control-row">
+            <div class="label-row">
+              <label for="card-opacity">Background Opacity</label>
+              <span class="val" id="val-opacity">0.15</span>
+            </div>
+            <input type="range" id="card-opacity" min="0" max="100" value="15">
+          </div>
+
+          <div class="control-row">
+            <div class="label-row">
+              <label for="card-border-opacity">Border Opacity</label>
+              <span class="val" id="val-border-opacity">0.20</span>
+            </div>
+            <input type="range" id="card-border-opacity" min="0" max="100" value="20">
+          </div>
+
+          <div class="control-row">
+            <div class="label-row">
+              <label for="card-radius">Border Radius</label>
+              <span class="val" id="val-radius">16px</span>
+            </div>
+            <input type="range" id="card-radius" min="0" max="40" value="16">
+          </div>
+
+          <div class="control-row">
+            <div class="label-row">
+              <label for="card-color">Glass Tint Base</label>
+              <span class="val" id="val-color">#ffffff</span>
+            </div>
+            <input type="color" id="card-color" value="#ffffff" class="custom-color-picker">
+          </div>
+        </div>
+
+        <!-- Exporter Codebox -->
+        <div class="config-section">
+          <h2>3. Export Code</h2>
+          <div class="tab-toolbar">
+            <div class="tab-buttons">
+              <button class="tab-btn active" data-tab="css">CSS Rules</button>
+              <button class="tab-btn" data-tab="tailwind">Tailwind CSS</button>
+            </div>
+            <button class="btn-link" id="btn-copy">Copy Code</button>
+          </div>
+          <div class="code-box-wrapper">
+            <pre><code id="code-output">Generating code...</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Panel: Viewport with custom backdrop chooser -->
+      <section class="workspace-panel panel-right">
+        <div class="panel-header">
+          <h2>4. Live Interactive Viewport</h2>
+          <!-- Backdrop plane select -->
+          <div class="backdrop-controls">
+            <select id="sel-backdrop" class="custom-select">
+              <option value="mesh-rainbow" selected>Rainbow Mesh Glow</option>
+              <option value="mesh-sunset">Sunset Mesh Glow</option>
+              <option value="image-abstract">Abstract Geometry</option>
+              <option value="grid-dark">Dark Grid Grid</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="viewport-wrapper">
+          <div class="visual-viewport" id="preview-viewport">
+            <!-- Gradient meshes -->
+            <div class="viewport-mesh bg-mesh-1"></div>
+            <div class="viewport-mesh bg-mesh-2"></div>
+            
+            <!-- Cards Canvas container -->
+            <div class="cards-canvas" id="cards-canvas">
+              <!-- Dynamically populated glass cards -->
+            </div>
+          </div>
+          <span class="canvas-tip">💡 Tip: Drag card layers around the viewport to preview overlap transparencies!</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>Made with ❤️ for GitHub Star Farming. Runs completely client-side in your browser.</p>
+    </footer>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="copy-toast">Glass styles copied to clipboard!</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
